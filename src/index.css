@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Code Duel Platform - Black & Green Theme */
+    --background: 220 13% 9%;
+    --foreground: 210 40% 95%;
+
+    --card: 220 13% 11%;
+    --card-foreground: 210 40% 95%;
+
+    --popover: 220 13% 11%;
+    --popover-foreground: 210 40% 95%;
+
+    --primary: 142 77% 50%;
+    --primary-foreground: 220 13% 9%;
+
+    --secondary: 220 13% 15%;
+    --secondary-foreground: 210 40% 95%;
+
+    --muted: 220 13% 15%;
+    --muted-foreground: 215.4 16.3% 65%;
+
+    --accent: 142 77% 50%;
+    --accent-foreground: 220 13% 9%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 13% 20%;
+    --input: 220 13% 15%;
+    --ring: 142 77% 50%;
+
+    --radius: 0.5rem;
+
+    /* Code Editor specific tokens */
+    --editor-background: 220 13% 8%;
+    --editor-selection: 142 77% 50% / 0.2;
+    --editor-line-highlight: 220 13% 12%;
+    
+    /* Test case tokens */
+    --test-case-pass: 120 100% 35%;
+    --test-case-fail: 0 84% 55%;
+    --test-case-pending: 45 100% 50%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, 142 77% 45%, 142 77% 55%);
+    --gradient-success: linear-gradient(135deg, 120 100% 30%, 120 100% 40%);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.15s ease-out;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode inherits the same values since we're using a dark theme by default */
+    --background: 220 13% 9%;
+    --foreground: 210 40% 95%;
+
+    --card: 220 13% 11%;
+    --card-foreground: 210 40% 95%;
+
+    --popover: 220 13% 11%;
+    --popover-foreground: 210 40% 95%;
+
+    --primary: 142 77% 50%;
+    --primary-foreground: 220 13% 9%;
+
+    --secondary: 220 13% 15%;
+    --secondary-foreground: 210 40% 95%;
+
+    --muted: 220 13% 15%;
+    --muted-foreground: 215.4 16.3% 65%;
+
+    --accent: 142 77% 50%;
+    --accent-foreground: 220 13% 9%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 13% 20%;
+    --input: 220 13% 15%;
+    --ring: 142 77% 50%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--foreground) / 0.2);
+    border-radius: 4px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--foreground) / 0.3);
+  }
+}
